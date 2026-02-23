@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Comprehensive guide to Internet fundamentals: protocols, models, services, network ports, IP addressing, HTTP, and the organizations behind the web.">
+  <title>Internet Fundamentals — Protocols, Models & Architecture</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+</head>
+
+<body>
+
+  <!-- ===== AMBIENT BACKGROUNDS ===== -->
+  <canvas id="particles-canvas"></canvas>
+  <div class="bg-ambient">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    <div class="glow glow-4"></div>
+  </div>
+  <div class="bg-grid-overlay"></div>
+  <div class="noise-overlay"></div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <div class="nav-logo-icon">🌐</div>
+        <span class="nav-logo-text">InternetGuide</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#history">History</a></li>
+        <li><a href="#models">Models</a></li>
+        <li><a href="#protocols">Protocols</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#ports">Ports</a></li>
+        <li><a href="#ip">IP Address</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#organizations">Organizations</a></li>
+        <li><a href="#http">HTTP</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+    <div class="hero-ring hero-ring-1"></div>
+    <div class="hero-ring hero-ring-2"></div>
+    <div class="hero-ring hero-ring-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        Networking Essentials
+      </div>
+      <h1>Understanding the<br><span class="gradient-text">Internet</span></h1>
+      <p class="hero-description">
+        A decentralized set of interconnected communication networks that use the TCP/IP family of protocols, ensuring
+        that the heterogeneous physical networks that compose it operate as a single logical network of global reach.
+      </p>
+      <div class="hero-cta">
+        <a href="#history" class="btn btn-primary">Explore the Journey ↓</a>
+        <a href="#models" class="btn btn-outline">View Network Models</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-count="50">50+</div>
+          <div class="hero-stat-label">Years of Evolution</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">5B+</div>
+          <div class="hero-stat-label">Global Users</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">65535</div>
+          <div class="hero-stat-label">Network Ports</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">7</div>
+          <div class="hero-stat-label">OSI Layers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- ===== HISTORY ===== -->
+    <section class="section" id="history">
+      <div class="section-header reveal">
+        <span class="section-tag tag-indigo">📜 Timeline</span>
+        <span class="section-number">01 — History</span>
+        <h2 class="section-title">A Little <span class="highlight">History</span></h2>
+        <p class="section-subtitle">Key milestones in the evolution of the Internet, from theoretical foundations to a
+          global network connecting billions.</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <div class="timeline-year">1961</div>
+          <div class="timeline-text">Leonard Kleinrock published from MIT the first document on the theory of
+            <strong>packet switching</strong> — the foundation that would enable data to travel across networks.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1969</div>
+          <div class="timeline-text">The first computer connection, known as <strong>ARPANET</strong>, was established
+            between three universities in California and one in Utah, United States — the birth of networked computing.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1983</div>
+          <div class="timeline-text">ARPANET changed the NCP protocol over <strong>TCP/IP</strong>, establishing the
+            standard that still powers the Internet today.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1989</div>
+          <div class="timeline-text">Integration of <strong>OSI protocols</strong> in the Internet architecture,
+            facilitating the use of different communication protocols. <strong>Tim Berners-Lee</strong> realized the
+            first client-server communication, laying the groundwork for the World Wide Web.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2006</div>
+          <div class="timeline-text">The Internet reached <strong>1.1 billion users</strong>. It was anticipated that in
+            ten years, the number of navigators of the Network would increase to 2 billion.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MODELS ===== -->
+    <section class="section" id="models">
+      <div class="section-header reveal">
+        <span class="section-tag tag-cyan">🔗 Networking Models</span>
+        <span class="section-number">02 — Reference Models</span>
+        <h2 class="section-title">OSI & <span class="highlight">TCP/IP</span> Models</h2>
+        <p class="section-subtitle">The two foundational reference models that define how network communication is
+          structured and standardized.</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="models-grid reveal">
+        <!-- OSI Model -->
+        <div class="gradient-border-card">
+          <div class="card-inner">
+            <div class="card-header">
+              <div class="card-icon cyan">📐</div>
+              <div>
+                <h3>OSI Model</h3>
+                <small
+                  style="color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;">1984 —
+                  ISO Standard</small>
+              </div>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.93rem; line-height: 1.8;">The <strong>Open Systems
+                Interconnection</strong> model is a conceptual model that characterizes and standardizes the
+              communication functions of a telecommunication or computing system without regard to their underlying
+              internal structure and technology.</p>
+            <div class="layer-stack osi">
+              <div class="layer-item"><span class="layer-num">7</span> Application</div>
+              <div class="layer-item"><span class="layer-num">6</span> Presentation</div>
+              <div class="layer-item"><span class="layer-num">5</span> Session</div>
+              <div class="layer-item"><span class="layer-num">4</span> Transport</div>
+              <div class="layer-item"><span class="layer-num">3</span> Network</div>
+              <div class="layer-item"><span class="layer-num">2</span> Data Link</div>
+              <div class="layer-item"><span class="layer-num">1</span> Physical</div>
+            </div>
+          </div>
+        </div>
+        <!-- TCP/IP Model -->
+        <div class="gradient-border-card">
+          <div class="card-inner">
+            <div class="card-header">
+              <div class="card-icon indigo">🔗</div>
+              <div>
+                <h3>TCP/IP Model</h3>
+                <small
+                  style="color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;">1970 —
+                  DARPA</small>
+              </div>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.93rem; line-height: 1.8;">The <strong>Internet Protocol
+                Suite</strong> is the conceptual model and set of communications protocols used on the Internet and
+              similar computer networks. Commonly known as TCP/IP because the original protocols are the
+              <strong>Transmission Control Protocol (TCP)</strong> and the <strong>Internet Protocol (IP)</strong>.</p>
+            <div class="layer-stack tcpip">
+              <div class="layer-item"><span class="layer-num">4</span> Application</div>
+              <div class="layer-item"><span class="layer-num">3</span> Transport</div>
+              <div class="layer-item"><span class="layer-num">2</span> Internet</div>
+              <div class="layer-item"><span class="layer-num">1</span> Network Access</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROTOCOLS ===== -->
+    <section class="section" id="protocols">
+      <div class="section-header reveal">
+        <span class="section-tag tag-emerald">📨 Communication</span>
+        <span class="section-number">03 — Protocols</span>
+        <h2 class="section-title">Communication <span class="highlight">Protocols</span></h2>
+        <p class="section-subtitle">The rules that govern how data is transmitted, structured, and understood across
+          networks.</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="gradient-border-card reveal" style="max-width: 900px; margin: 0 auto;">
+        <div class="card-inner">
+          <div class="card-header">
+            <div class="card-icon emerald">📨</div>
+            <div>
+              <h3>What is a Communication Protocol?</h3>
+            </div>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.85;">A system of rules that allow
+            two or more entities of a communications system to <strong>transmit information</strong> via any kind of
+            variation of a physical quantity. These are the rules or standard that defines the <strong>syntax</strong>,
+            <strong>semantics</strong>, and <strong>synchronization</strong> of communication and possible error
+            recovery methods.</p>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.85; margin-top: 1rem;">Protocols
+            may be implemented by <strong>hardware</strong>, <strong>software</strong>, or a combination of both —
+            enabling interoperability across vastly different systems worldwide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="section" id="services">
+      <div class="section-header reveal">
+        <span class="section-tag tag-rose">🌍 Services</span>
+        <span class="section-number">04 — Internet Services</span>
+        <h2 class="section-title">Services & Internet <span class="highlight">Protocols</span></h2>
+        <p class="section-subtitle">Key services that run over the Internet and the protocols powering them.</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="services-grid reveal reveal-stagger">
+        <div class="service-item">
+          <span class="service-icon">🌍</span>
+          <div>
+            <strong>Web (WWW)</strong>
+            <span>Hypertext files — World Wide Web</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">📄</span>
+          <div>
+            <strong>HTTP</strong>
+            <span>HyperText Transfer Protocol</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">📧</span>
+          <div>
+            <strong>Email</strong>
+            <span>Protocol SMTP</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">📁</span>
+          <div>
+            <strong>File Transfer</strong>
+            <span>FTP & P2P</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">💬</span>
+          <div>
+            <strong>Chat (IRC)</strong>
+            <span>Online Conversations</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">📞</span>
+          <div>
+            <strong>Telephony</strong>
+            <span>VoIP — Voice over IP</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">📺</span>
+          <div>
+            <strong>Television</strong>
+            <span>IPTV Streaming</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">🔑</span>
+          <div>
+            <strong>Remote Access</strong>
+            <span>SSH & Telnet</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">🎮</span>
+          <div>
+            <strong>Online Games</strong>
+            <span>Multiplayer Gaming Networks</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">☁️</span>
+          <div>
+            <strong>Cloud Services</strong>
+            <span>Infrastructure & Access</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NETWORK PORTS ===== -->
+    <section class="section" id="ports">
+      <div class="section-header reveal">
+        <span class="section-tag tag-amber">🚪 Networking</span>
+        <span class="section-number">05 — Ports</span>
+        <h2 class="section-title">Network <span class="highlight">Ports</span></h2>
+        <p class="section-subtitle">Endpoints of communication identified by 16-bit port numbers, always associated with
+          an IP address and protocol type.</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="gradient-border-card reveal" style="max-width: 900px; margin: 0 auto 2.5rem;">
+        <div class="card-inner">
+          <div class="card-header">
+            <div class="card-icon amber">🚪</div>
+            <h3>What is a Network Port?</h3>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.93rem; line-height: 1.85;">In the Internet protocol
+            suite, a port is an <strong>endpoint of communication</strong> in an operating system. In software, it is a
+            logical construct that identifies a specific process or a type of network service. A port is always
+            associated with an <strong>IP address</strong> of a host and the <strong>protocol type</strong> of the
+            communication, completing the destination or origination network address of a communication session. A port
+            is identified by a <strong>16-bit number</strong>, commonly known as the port number.</p>
+        </div>
+      </div>
+
+      <div class="port-table-wrapper reveal">
+        <table class="port-table">
+          <thead>
+            <tr>
+              <th>Port</th>
+              <th>Protocol</th>
+              <th>Service Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="port-number">21</span></td>
+              <td><span class="port-protocol">FTP</span></td>
+              <td>File Transfer Protocol</td>
+            </tr>
+            <tr>
+              <td><span class="port-number">22</span></td>
+              <td><span class="port-protocol">SSH</span></td>
+              <td>Secure Shell</td>
+            </tr>
+            <tr>
+              <td><span class="port-number">23</span></td>
+              <td><span class="port-protocol">Telnet</span></td>
+              <td>Remote Login Service</td>
+            </tr>
+            <tr>
+              <td><span class="port-number">25</span></td>
+              <td><span class="port-protocol">SMTP</span></td>
+              <td>Simple Mail Transfer Protocol</td>
+            </tr>
+            <tr>
+              <td><span class="port-number">53</span></td>
+              <td><span class="port-protocol">DNS</span></td>
+              <td>Domain Name System</td>
+            </tr>
+            <tr>
+              <td><span class="port-number">80</span></td>
+              <td><span class="port-protocol">HTTP</span></td>
+              <td>Hypertext Transfer Protocol — World Wide Web</td>
+            </tr>
+            <tr>
+              <td><span class="port-number">110</span></td>
+              <td><span class="port-protocol">POP3</span></td>
+              <td>Post Office Protocol</td>
+            </tr>
+            <tr>
+              <td><span class="port-number">119</span></td>
+              <td><span class="port-protocol">NNTP</span></td>
+              <td>Network News Transfer Protocol</td>
+            </tr>
+            <tr>
+              <td><span class="port-number">123</span></td>
+              <td><span class="port-protocol">NTP</span></td>
+              <td>Network Time Protocol</td>
+            </tr>
+            <tr>
+              <td><span class="port-number">143</span></td>
+              <td><span class="port-protocol">IMAP</span></td>
+              <td>Internet Message Access Protocol</td>
+            </tr>
+            <tr>
+              <td><span class="port-number">161</span></td>
+              <td><span class="port-protocol">SNMP</span></td>
+              <td>Simple Network Management Protocol</td>
+            </tr>
+            <tr>
+              <td><span class="port-number">194</span></td>
+              <td><span class="port-protocol">IRC</span></td>
+              <td>Internet Relay Chat</td>
+            </tr>
+            <tr>
+              <td><span class="port-number">443</span></td>
+              <td><span class="port-protocol">HTTPS</span></td>
+              <td>HTTP Secure (TLS/SSL)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="port-ranges reveal">
+        <span class="port-range-badge range-system"><span class="range-dot"></span> 1 – 1024 System</span>
+        <span class="port-range-badge range-registered"><span class="range-dot"></span> 1024 – 49151 Registered</span>
+        <span class="port-range-badge range-dynamic"><span class="range-dot"></span> 49151 – 65535 Dynamic</span>
+      </div>
+    </section>
+
+    <!-- ===== IP ADDRESS ===== -->
+    <section class="section" id="ip">
+      <div class="section-header reveal">
+        <span class="section-tag tag-violet">📡 Addressing</span>
+        <span class="section-number">06 — IP Address</span>
+        <h2 class="section-title">IP <span class="highlight">Address</span></h2>
+        <p class="section-subtitle">The two versions of Internet Protocol addressing that identify devices on a network.
+        </p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="ip-cards reveal">
+        <div class="card ip-card ipv4">
+          <div class="ip-icon">🔶</div>
+          <div class="ip-version">IPv4</div>
+          <div class="ip-label">Internet Protocol Version 4</div>
+          <p class="ip-detail">32-bit address space providing approximately <strong>4.3 billion</strong> unique
+            addresses.</p>
+          <code class="ip-example">192.168.1.1</code>
+        </div>
+        <div class="card ip-card ipv6">
+          <div class="ip-icon">🔷</div>
+          <div class="ip-version">IPv6</div>
+          <div class="ip-label">Internet Protocol Version 6</div>
+          <p class="ip-detail">128-bit address space supporting <strong>3.4×10³⁸</strong> unique addresses.</p>
+          <code class="ip-example">2001:0db8::1</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ARCHITECTURES ===== -->
+    <section class="section" id="architecture">
+      <div class="section-header reveal">
+        <span class="section-tag tag-indigo">🏗️ Architecture</span>
+        <span class="section-number">07 — Architecture</span>
+        <h2 class="section-title">Network <span class="highlight">Architectures</span></h2>
+        <p class="section-subtitle">Common architectural patterns used in networked applications and web systems.</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="arch-list reveal reveal-stagger">
+        <div class="arch-item">
+          <span class="arch-icon">🌐</span>
+          <div>
+            <strong>Request a Web Page</strong>
+            <p class="arch-desc">User agent sends an HTTP request to a server and receives a structured response with
+              status codes and content.</p>
+          </div>
+        </div>
+        <div class="arch-item">
+          <span class="arch-icon">🖥️</span>
+          <div>
+            <strong>Client – Server Architecture</strong>
+            <p class="arch-desc">Clients request resources and services from centralized servers which process and
+              respond to those requests.</p>
+          </div>
+        </div>
+        <div class="arch-item">
+          <span class="arch-icon">🏗️</span>
+          <div>
+            <strong>Three-Layer Architecture</strong>
+            <p class="arch-desc">Presentation, Application Logic, and Data layers separated for scalability,
+              maintainability and flexibility.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ORGANIZATIONS ===== -->
+    <section class="section" id="organizations">
+      <div class="section-header reveal">
+        <span class="section-tag tag-emerald">🏛️ Governance</span>
+        <span class="section-number">08 — Organizations</span>
+        <h2 class="section-title">Developer & Internet <span class="highlight">Organizations</span></h2>
+        <p class="section-subtitle">The organizations that shape, standardize, and govern the Internet and the World
+          Wide Web.</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="org-grid reveal reveal-stagger">
+        <!-- Internet Society -->
+        <div class="card org-card">
+          <div class="card-header">
+            <div class="card-icon emerald">🏛️</div>
+            <h3>The Internet Society</h3>
+          </div>
+          <p>A professional organization that provides leadership in addressing issues related to the <strong>future of
+              the Internet</strong>.</p>
+          <ul class="org-sub-list">
+            <li><strong>IETF</strong> — Internet Engineering Task Force</li>
+            <li><strong>RFC</strong> — Requests for Comments</li>
+            <li><strong>IAB</strong> — Internet Architecture Board</li>
+          </ul>
+        </div>
+        <!-- ICANN -->
+        <div class="card org-card">
+          <div class="card-header">
+            <div class="card-icon indigo">🌍</div>
+            <h3>ICANN</h3>
+          </div>
+          <p class="org-full-name">Internet Corporation for Assigned Numbers & Names</p>
+          <p>Main function is to coordinate the assignment of:</p>
+          <ul class="org-sub-list">
+            <li>Internet domain names</li>
+            <li>IP address numbers</li>
+            <li>Protocol parameters</li>
+            <li>Protocol port numbers</li>
+          </ul>
+        </div>
+        <!-- W3C -->
+        <div class="card org-card">
+          <div class="card-header">
+            <div class="card-icon cyan">🔧</div>
+            <h3>W3C — World Wide Web Consortium</h3>
+          </div>
+          <p>Develops recommendations and prototype technologies related to the Web. Produces specifications called
+            <strong>Recommendations</strong> to standardize web technologies.</p>
+          <ul class="org-sub-list">
+            <li><strong>WAI</strong> — Web Accessibility Initiative</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HTTP ===== -->
+    <section class="section" id="http">
+      <div class="section-header reveal">
+        <span class="section-tag tag-rose">🌐 Protocol Deep Dive</span>
+        <span class="section-number">09 — HTTP</span>
+        <h2 class="section-title">HTTP — Hypertext <span class="highlight">Transfer Protocol</span></h2>
+        <p class="section-subtitle">The foundational protocol that powers the World Wide Web and enables client-server
+          communication.</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="gradient-border-card reveal" style="max-width: 900px; margin: 0 auto 2.5rem;">
+        <div class="card-inner">
+          <div class="card-header">
+            <div class="card-icon rose">🌐</div>
+            <h3>About HTTP</h3>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.93rem; line-height: 1.85;">Hypertext Transfer Protocol is
+            a communications protocol used to send and receive webpages and files on the Internet. It was developed by
+            <strong>Tim Berners-Lee</strong> and is now coordinated by the <strong>W3C</strong>. HTTP version 1.1 is the
+            most commonly used version, defined in <strong>RFC 2616</strong>.</p>
+          <p style="color: var(--text-secondary); font-size: 0.93rem; line-height: 1.85; margin-top: 1rem;">HTTP works
+            by using a <strong>user agent</strong> (such as a web browser or spider) to connect to a server located via
+            a <strong>URL or URI</strong>. The address always contains <code
+              style="background:rgba(251,113,133,0.08);padding:0.25rem 0.6rem;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--accent-rose);border:1px solid rgba(251,113,133,0.15)">http://</code>
+            at the start and normally connects to <strong>port 80</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Client / Server -->
+      <div class="cs-grid reveal">
+        <div class="card cs-card client">
+          <div class="card-header">
+            <div class="card-icon indigo">💻</div>
+            <h3>Web Client</h3>
+          </div>
+          <ul>
+            <li>Connected to the Internet when needed</li>
+            <li>Usually runs web browser (client) software such as Chrome or Firefox</li>
+            <li>Uses HTTP (Hypertext Transfer Protocol)</li>
+            <li>Requests web pages from server</li>
+            <li>Receives web pages and files from server</li>
+          </ul>
+        </div>
+        <div class="card cs-card server">
+          <div class="card-header">
+            <div class="card-icon emerald">🗄️</div>
+            <h3>Web Server</h3>
+          </div>
+          <ul>
+            <li>Continually connected to the Internet</li>
+            <li>Runs web server software (Apache, Nginx, IIS)</li>
+            <li>Uses HTTP (Hypertext Transfer Protocol)</li>
+            <li>Receives request for the web page</li>
+            <li>Responds with status code, web page & associated files</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MIME -->
+      <div class="card mime-card reveal">
+        <div class="card-header" style="justify-content: center;">
+          <div class="card-icon violet">📎</div>
+          <h3>MIME</h3>
+        </div>
+        <p class="mime-full">Multi-Purpose Internet Mail Extension</p>
+        <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8;">A set of rules that allow
+          <strong>multimedia documents</strong> to be exchanged among many different computer systems, extending email
+          to support text in character sets other than ASCII, non-text attachments, and multi-part message bodies.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-logo">🌐 InternetGuide</div>
+    <p class="footer-text">A comprehensive educational reference on Internet fundamentals, protocols, and architecture.
+    </p>
+    <div class="footer-links">
+      <a href="#hero">Home</a>
+      <a href="#history">History</a>
+      <a href="#models">Models</a>
+      <a href="#protocols">Protocols</a>
+      <a href="#services">Services</a>
+      <a href="#ports">Ports</a>
+      <a href="#http">HTTP</a>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ===== Particle System =====
+    (function () {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let mouse = { x: null, y: null };
+      const PARTICLE_COUNT = 80;
+      const CONNECTION_DISTANCE = 150;
+      const MOUSE_RADIUS = 200;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.vx = (Math.random() - 0.5) * 0.4;
+          this.vy = (Math.random() - 0.5) * 0.4;
+          this.radius = Math.random() * 1.5 + 0.5;
+          this.opacity = Math.random() * 0.3 + 0.1;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+          if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+          // Mouse interaction
+          if (mouse.x !== null) {
+            const dx = mouse.x - this.x;
+            const dy = mouse.y - this.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < MOUSE_RADIUS) {
+              const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS * 0.02;
+              this.vx -= dx * force * 0.1;
+              this.vy -= dy * force * 0.1;
+            }
+          }
+
+          // Speed limit
+          const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+          if (speed > 1.2) {
+            this.vx = (this.vx / speed) * 1.2;
+            this.vy = (this.vy / speed) * 1.2;
+          }
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(129, 140, 248, ${this.opacity})`;
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push(new Particle());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach(p => { p.update(); p.draw(); });
+
+        // Draw connections
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < CONNECTION_DISTANCE) {
+              const opacity = (1 - dist / CONNECTION_DISTANCE) * 0.12;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(99, 102, 241, ${opacity})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // ===== Navbar scroll =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ===== Mobile nav =====
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // ===== Scroll reveal (with stagger support) =====
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ===== Counter animation for hero stats =====
+    function animateCounters() {
+      document.querySelectorAll('.hero-stat-value').forEach(el => {
+        const text = el.textContent;
+        const match = text.match(/^(\d+)/);
+        if (!match) return;
+        const target = parseInt(match[1]);
+        const suffix = text.replace(match[1], '');
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function updateCount(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.floor(eased * target);
+          el.textContent = current + suffix;
+          if (progress < 1) requestAnimationFrame(updateCount);
+        }
+        requestAnimationFrame(updateCount);
+      });
+    }
+
+    // Trigger counter when hero is visible
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounters();
+          heroObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    heroObserver.observe(document.querySelector('.hero-stats'));
+
+    // ===== Active nav link on scroll =====
+    const sections = document.querySelectorAll('.section');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navAnchors.forEach(a => {
+            a.style.color = a.getAttribute('href') === `#${id}` ? 'var(--accent-indigo)' : '';
+          });
+        }
+      });
+    }, { threshold: 0.2, rootMargin: '-100px 0px -50% 0px' });
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+
+</body>
+
+</html>
